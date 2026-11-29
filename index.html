@@ -1,108 +1,817 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shivani Chatterjee | Portfolio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f9f9f9;
-      color: #333;
-    }
-    header {
-      background-color: #222;
-      color: #fff;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-    }
-    nav {
-      text-align: center;
-      margin-top: 1rem;
-    }
-    nav a {
-      margin: 0 1rem;
-      text-decoration: none;
-      color: #0077cc;
-    }
-    section {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    .project {
-      background-color: #fff;
-      border: 1px solid #ddd;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      border-radius: 5px;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      background-color: #eee;
-      font-size: 0.9rem;
-      margin-top: 3rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivani & Harsh — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fcf7ee;
+            --card-bg: #fffdf8;
+            --gold-primary: #c59b45;
+            --gold-light: #e5cb8e;
+            --maroon-deep: #801b1b;
+            --maroon-hover: #631212;
+            --text-dark: #3b2316;
+            --text-muted: #6e4e3a;
+            --border-gold: rgba(197, 155, 69, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f3e7d3;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(197, 155, 69, 0.15) 0%, transparent 60%),
+                repeating-linear-gradient(45deg, rgba(197, 155, 69, 0.03) 0px, rgba(197, 155, 69, 0.03) 2px, transparent 2px, transparent 10px);
+            color: var(--text-dark);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 24px 12px 95px;
+        }
+
+        /* Petal Canvas */
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Main Invitation Container */
+        .invitation-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 20px 60px rgba(59, 35, 22, 0.14), inset 0 0 0 6px var(--card-bg), inset 0 0 0 7px var(--border-gold);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 28px 50px;
+            text-align: center;
+        }
+
+        /* Decorative Corner Mandalas */
+        .corner-mandala {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.16;
+            pointer-events: none;
+            fill: var(--gold-primary);
+        }
+        .top-left { top: -20px; left: -20px; }
+        .top-right { top: -20px; right: -20px; transform: scaleX(-1); }
+        .bottom-left { bottom: -20px; left: -20px; transform: scaleY(-1); }
+        .bottom-right { bottom: -20px; right: -20px; transform: scale(-1, -1); }
+
+        /* Marigold Garland Header */
+        .garland-bar {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* Ganesha Emblem & Mantra */
+        .ganesha-emblem {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 6px 18px rgba(197, 155, 69, 0.22);
+            color: var(--maroon-deep);
+            overflow: hidden;
+            padding: 6px;
+        }
+        .ganesha-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .mantra-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+
+        .mantra-sub {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* Ornamental Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 26px auto;
+            max-width: 420px;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+        .divider span {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+        }
+
+        /* Scene Banner */
+        .scene-banner {
+            width: 100%;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold-primary);
+            overflow: hidden;
+            margin: 20px 0 28px;
+            box-shadow: 0 8px 24px rgba(59, 35, 22, 0.12);
+            background: #f8eedc;
+        }
+        .scene-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        #wedding-banner-slot img {
+            max-height: 540px;
+            object-position: center center;
+        }
+        #reception-banner-slot img {
+            max-height: 460px;
+            object-position: center 85%;
+        }
+
+        /* Couple Typography */
+        .lead-text {
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .couple-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 1.5px;
+            line-height: 1.25;
+        }
+
+        .parents-text {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .weds-script {
+            font-style: italic;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--gold-primary);
+            margin: 12px 0;
+        }
+
+        /* Event Blocks */
+        .event-card {
+            background: linear-gradient(180deg, rgba(252, 247, 238, 0.9) 0%, rgba(247, 236, 216, 0.65) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 28px 20px;
+            margin: 24px 0;
+        }
+
+        .event-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 1.8px;
+            margin-bottom: 12px;
+        }
+
+        .event-detail {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 6px 0;
+        }
+
+        .event-venue {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        /* Map Button */
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--maroon-deep);
+            color: #fffdf8;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--gold-light);
+            box-shadow: 0 4px 12px rgba(128, 27, 27, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .map-btn:hover {
+            background-color: var(--maroon-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(128, 27, 27, 0.35);
+        }
+
+        /* Blessing & RSVP Box */
+        .rsvp-box {
+            background-color: #f8ebd4;
+            border: 1px solid var(--gold-primary);
+            border-radius: 10px;
+            padding: 26px 22px;
+            margin-top: 32px;
+        }
+
+        .blessing-quote {
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--text-dark);
+            max-width: 580px;
+            margin: 0 auto 18px;
+        }
+
+        .compliments {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--maroon-deep);
+            margin-bottom: 12px;
+        }
+
+        .rsvp-numbers {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        .rsvp-numbers a {
+            color: var(--maroon-deep);
+            text-decoration: none;
+        }
+        .rsvp-numbers a:hover {
+            text-decoration: underline;
+        }
+
+        /* Floating Music Player Bar (No Song Title Displayed) */
+        .music-controller {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(59, 35, 22, 0.94);
+            color: #fffdf8;
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1.5px solid var(--gold-primary);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+        .music-controller:hover {
+            transform: scale(1.03);
+        }
+        .music-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            color: #3b2316;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+        .equalizer span {
+            width: 3px;
+            background: var(--gold-light);
+            border-radius: 2px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .playing .equalizer span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+        .playing .equalizer span:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+        .playing .equalizer span:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
+        .playing .equalizer span:nth-child(4) { animation: eq 0.5s infinite alternate 0.3s; }
+
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* Offscreen Song Embeds */
+        #song-embeds {
+            position: fixed;
+            width: 240px;
+            height: 200px;
+            bottom: 0;
+            right: 0;
+            opacity: 0.001;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Fade-in Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .invitation-wrapper {
+                padding: 28px 16px 38px;
+            }
+            .music-controller {
+                bottom: 14px;
+                right: 14px;
+                padding: 8px 15px;
+            }
+            #wedding-banner-slot img,
+            #reception-banner-slot img {
+                max-height: 380px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Shivani Chatterjee</h1>
-    <p>Java API Developer | AWS Enthusiast | Passionate Coder</p>
-  </header>
+    <script>
+        // Optional: Paste a direct .mp3 file URL here if you host the MP3 online
+        const HOSTED_MP3_URL = "";
+    </script>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <!-- Native MP3 Audio (if HOSTED_MP3_URL is provided) -->
+    <audio id="native-audio" loop preload="auto"></audio>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I'm a Java API Developer with 4 years of experience in designing and building RESTful services.
-      I have hands-on experience with Spring Boot, AWS (EC2, Lambda, API Gateway), and modern CI/CD practices.
-      I'm passionate about building scalable solutions and writing clean, maintainable code.
-    </p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <div class="project">
-      <h3>Employee Management System</h3>
-      <p>A RESTful web service built using Spring Boot and MySQL, deployed on AWS EC2 with S3 for file storage.</p>
+    <!-- Offscreen "Tum Se Hi (Instrumental)" Audio Stream Players -->
+    <div id="song-embeds" aria-hidden="true">
+        <div id="yt-player"></div>
+        <iframe id="sc-player" width="240" height="166" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/rushielmusic/tum-se-hi-instrumental&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false">
+        </iframe>
     </div>
 
-    <div class="project">
-      <h3>Weather API Integration</h3>
-      <p>Built a Java-based microservice to fetch and display real-time weather data using OpenWeatherMap API.</p>
-    </div>
+    <!-- Petal Shower Canvas -->
+    <canvas id="petal-canvas"></canvas>
 
-    <div class="project">
-      <h3>Portfolio Website</h3>
-      <p>This personal portfolio site hosted on GitHub Pages, showcasing my experience, skills, and projects.</p>
-    </div>
-  </section>
+    <!-- Main Invitation Card -->
+    <main class="invitation-wrapper">
+        <!-- Corner Mandala Ornaments -->
+        <svg class="corner-mandala top-left" viewBox="0 0 100 100">
+            <circle cx="0" cy="0" r="90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="0" cy="0" r="50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <path d="M0,0 L90,15 A90,90 0 0,1 15,90 Z" opacity="0.25"/>
+        </svg>
+        <svg class="corner-mandala top-right" viewBox="0 0 100 100">
+            <circle cx="0" cy="0" r="90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="0" cy="0" r="50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <path d="M0,0 L90,15 A90,90 0 0,1 15,90 Z" opacity="0.25"/>
+        </svg>
+        <svg class="corner-mandala bottom-left" viewBox="0 0 100 100">
+            <circle cx="0" cy="0" r="90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="0" cy="0" r="50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <path d="M0,0 L90,15 A90,90 0 0,1 15,90 Z" opacity="0.25"/>
+        </svg>
+        <svg class="corner-mandala bottom-right" viewBox="0 0 100 100">
+            <circle cx="0" cy="0" r="90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="0" cy="0" r="50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <path d="M0,0 L90,15 A90,90 0 0,1 15,90 Z" opacity="0.25"/>
+        </svg>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>You can reach me at: <strong>shibanichatterjee2718@gmail.com</strong></p>
-    <p>
-      <a href="https://www.linkedin.com/in/yourprofile" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-    </p>
-  </section>
+        <!-- Decorative Marigold Garland Top -->
+        <div class="garland-bar" aria-hidden="true">
+            <svg width="260" height="36" viewBox="0 0 260 36">
+                <path d="M10,2 Q70,32 130,8 Q190,32 250,2" fill="none" stroke="#d97706" stroke-width="2"/>
+                <circle cx="35" cy="14" r="6" fill="#f59e0b"/>
+                <circle cx="65" cy="21" r="7" fill="#ea580c"/>
+                <circle cx="95" cy="17" r="6" fill="#f59e0b"/>
+                <circle cx="130" cy="10" r="7" fill="#b91c1c"/>
+                <circle cx="165" cy="17" r="6" fill="#f59e0b"/>
+                <circle cx="195" cy="21" r="7" fill="#ea580c"/>
+                <circle cx="225" cy="14" r="6" fill="#f59e0b"/>
+            </svg>
+        </div>
 
-  <footer>
-    &copy; 2025 Shivani Chatterjee. All rights reserved.
-  </footer>
+        <!-- 1. Ganesha Emblem & Auspicious Invocation -->
+        <header class="reveal visible">
+            <div class="ganesha-emblem" id="ganesha-slot" title="Shubh Aarambh">
+                <img src="https://m.media-amazon.com/images/I/7113COrBIEL.jpg" alt="Lord Ganesha" referrerpolicy="no-referrer"
+                     onerror="this.parentElement.innerHTML='<svg width='42' height='42' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M32 10 C26 10 22 15 22 21 C22 26 25 29 29 31 C27 36 22 39 18 38 C15 37 14 34 16 32' /><path d='M32 10 C38 10 42 15 42 21 C42 25 39 29 35 31 C33 35 34 42 39 45 C42 47 45 45 44 42' /><path d='M22 18 C16 17 13 21 15 26 C16 29 20 30 23 28' /><path d='M42 18 C48 17 51 21 49 26 C48 29 44 30 41 28' /><path d='M26 10 L32 4 L38 10' /><circle cx='32' cy='18' r='1.5' fill='currentColor'/><path d='M20 52 C24 48 40 48 44 52' /></svg>';">
+            </div>
+            <p class="mantra-title">|| Om Shri Ganeshaya Namah ||</p>
+            <p class="mantra-sub">Vakratunda Mahakaya Suryakoti Samaprabha...</p>
+        </header>
 
+        <!-- 2. Hindu Wedding Ceremony Photo (beachside mandap at sunset) -->
+        <div class="scene-banner reveal visible" id="wedding-banner-slot">
+            <img src="wedding-ceremony.jpg" width="1672" height="941" alt="Shubh Vivah Ceremony – bride and groom seated before the sacred fire beneath a flower-decked mandap on the beach at sunset"
+                 onerror="this.parentElement.innerHTML='<svg viewBox='0 0 800 220' xmlns='http://www.w3.org/2000/svg'><rect width='800' height='220' fill='#fde6c4'/><text x='400' y='115' text-anchor='middle' fill='#801b1b' font-family='Cinzel, serif' font-size='24'>Shubh Vivah</text></svg>';">
+        </div>
+
+        <!-- Couple Announcement -->
+        <section class="reveal">
+            <p class="lead-text">We cordially invite you to the auspicious wedding of our beloved daughter,</p>
+            <h1 class="couple-name">SHIVANI CHATTERJEE</h1>
+            <p class="parents-text">(Daughter of Mrs. Rita Rani Chatterjee &amp; Late Nilotpal Chatterjee)</p>
+
+            <p class="weds-script">weds</p>
+
+            <h1 class="couple-name">HARSH ROHITKUMAR PANCHAL</h1>
+            <p class="parents-text">(Son of Mrs. Smitaben Panchal &amp; Mr. Rohitkumar Panchal)</p>
+        </section>
+
+        <div class="divider"><span>&#10045;</span></div>
+
+        <!-- Wedding Event Card -->
+        <section class="event-card reveal">
+            <h2 class="event-title">SHUBH VIVAH</h2>
+            <p class="event-detail">Wednesday, 27th January 2027 &nbsp;|&nbsp; 11:00 AM Onwards</p>
+            <p class="event-venue">Venue: Dhananjoy Das Kathia Baba Sevashram, Marine Drive Rd, Baliapanda Housing Board Colony, Puri, Odisha</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Shri+Kathia+Baba+Ashram+Puri+Odisha" target="_blank" rel="noopener noreferrer">
+                <span>&#128205;</span> View Wedding Venue on Google Maps
+            </a>
+        </section>
+
+        <!-- 3. Reception Illustration -->
+        <div class="scene-banner reveal" id="reception-banner-slot">
+            <img src="https://i.pinimg.com/736x/33/ff/0e/33ff0e4d646f7443de9d8d6d0d322578.jpg" alt="Wedding Reception" referrerpolicy="no-referrer"
+                 onerror="this.parentElement.innerHTML='<svg viewBox='0 0 800 220' xmlns='http://www.w3.org/2000/svg'><rect width='800' height='220' fill='#1e1b38'/><text x='400' y='115' text-anchor='middle' fill='#fde68a' font-family='Cinzel, serif' font-size='24'>Wedding Reception</text></svg>';">
+        </div>
+
+        <!-- Reception Event Card -->
+        <section class="event-card reveal">
+            <p class="lead-text">We cordially invite you to join us in celebrating the joyous reception of our beloved son &amp; daughter-in-law,</p>
+            <h2 class="event-title">WEDDING RECEPTION</h2>
+            <p class="event-detail">Sunday, 31st January 2027 &nbsp;|&nbsp; 6:00 PM Onwards</p>
+            <p class="event-venue">Venue: AMC Party Plot, Shri Khandubhai Desai Marg, Kailash Nagar, Bapunagar, Ahmedabad, Gujarat</p>
+            <a class="map-btn" href="https://maps.app.goo.gl/bD7QZQpCEKGr4FtD9" target="_blank" rel="noopener noreferrer">
+                <span>&#128205;</span> View Reception Venue on Google Maps
+            </a>
+        </section>
+
+        <!-- Blessings & City-Specific RSVP Footer -->
+        <footer class="rsvp-box reveal">
+            <p class="blessing-quote">
+                With joyful hearts and deepest respect, we warmly invite you to bless the couple and grace these auspicious celebrations with your presence &mdash; your presence would truly mean the world to us.
+            </p>
+            <p class="compliments">
+                With Best Compliments from<br>
+                Chatterjee &amp; Panchal Families
+            </p>
+            <div class="rsvp-numbers">
+                <div>RSVP (Puri- Wedding):<br> <a href="tel:+919861212391">+91 9861212391</a></div>
+                <div>RSVP (Ahmedabad- Reception):<br> <a href="tel:+919924434326">+91 9924434326</a></div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Minimal Play/Pause Button (No Song Title Displayed) -->
+    <button id="music-btn" class="music-controller" aria-label="Play or Pause Music">
+        <div class="music-icon" id="music-icon">&#9654;</div>
+        <span id="music-status">Play</span>
+        <div class="equalizer">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <!-- SoundCloud Widget API -->
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+
+    <script>
+        // 1. Rose & Marigold Petal Showering Animation
+        (function() {
+            const canvas = document.getElementById('petal-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const petals = [];
+            const petalColors = [
+                'rgba(225, 65, 85, 0.78)',
+                'rgba(244, 114, 132, 0.75)',
+                'rgba(245, 158, 11, 0.78)',
+                'rgba(234, 88, 12, 0.72)',
+                'rgba(253, 186, 116, 0.75)'
+            ];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Petal {
+                constructor() {
+                    this.reset(true);
+                }
+                reset(initial = false) {
+                    this.x = Math.random() * width;
+                    this.y = initial ? Math.random() * height : -20;
+                    this.size = 6 + Math.random() * 7;
+                    this.speedY = 0.8 + Math.random() * 1.4;
+                    this.speedX = -0.6 + Math.random() * 1.2;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.04;
+                    this.swayOffset = Math.random() * Math.PI * 2;
+                    this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                }
+                update(time) {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(time * 0.0015 + this.swayOffset) * 0.6;
+                    this.angle += this.spin;
+                    if (this.y > height + 20 || this.x < -30 || this.x > width + 30) {
+                        this.reset(false);
+                    }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size * 0.9, -this.size * 0.6, this.size * 0.9, this.size * 0.6, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.9, this.size * 0.6, -this.size * 0.9, -this.size * 0.6, 0, -this.size);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            const count = Math.min(48, Math.floor(width / 22));
+            for (let i = 0; i < count; i++) {
+                petals.push(new Petal());
+            }
+
+            function animate(time) {
+                ctx.clearRect(0, 0, width, height);
+                for (let p of petals) {
+                    p.update(time);
+                    p.draw();
+                }
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        })();
+
+        // 2. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. Universal "Tum Se Hi (Instrumental)" Controller
+        // Works both when opened directly on your phone/PC (file://) AND when hosted globally (https://):
+        // - If hosted over http/https: plays the crystal-clear 320kbps YouTube stream (WiXUkroGCMY / gl0smjMMQwA)
+        // - If opened locally via file:// (where YouTube blocks embeds): seamlessly uses the SoundCloud instrumental stream
+        // - Never plays both at the same time, and starts ONLY when Play is clicked
+        const btn = document.getElementById('music-btn');
+        const icon = document.getElementById('music-icon');
+        const status = document.getElementById('music-status');
+        const nativeAudio = document.getElementById('native-audio');
+
+        let isPlaying = false;
+        let ytPlayer = null;
+        let ytReady = false;
+        let ytConfirmed = false;
+        let ytFallbackUsed = false;
+
+        let scWidget = null;
+        let scReady = false;
+        let fallbackTimeout = null;
+
+        const isWebOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+        function setPlayingUI(playing) {
+            isPlaying = playing;
+            if (playing) {
+                btn.classList.add('playing');
+                icon.innerHTML = '&#10074;&#10074;';
+                status.textContent = 'Pause';
+            } else {
+                btn.classList.remove('playing');
+                icon.innerHTML = '&#9654;';
+                status.textContent = 'Play';
+            }
+        }
+
+        if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
+            nativeAudio.src = HOSTED_MP3_URL.trim();
+        } else {
+            // Initialize SoundCloud Widget immediately (works even when opened via file://)
+            function setupSoundCloud() {
+                if (window.SC && window.SC.Widget) {
+                    scWidget = SC.Widget(document.getElementById('sc-player'));
+                    scWidget.bind(SC.Widget.Events.READY, function() {
+                        scReady = true;
+                        scWidget.setVolume(100);
+                    });
+                    scWidget.bind(SC.Widget.Events.PLAY, function() {
+                        if (!ytConfirmed) setPlayingUI(true);
+                    });
+                    scWidget.bind(SC.Widget.Events.FINISH, function() {
+                        scWidget.seekTo(0);
+                        scWidget.play();
+                    });
+                }
+            }
+            if (window.SC) setupSoundCloud();
+            else window.addEventListener('load', setupSoundCloud);
+
+            // Also load YouTube IFrame API when hosted on http/https
+            if (isWebOrigin) {
+                const tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                document.head.appendChild(tag);
+            }
+        }
+
+        window.onYouTubeIframeAPIReady = function() {
+            ytPlayer = new YT.Player('yt-player', {
+                height: '200',
+                width: '200',
+                videoId: "WiXUkroGCMY",
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    iv_load_policy: 3,
+                    loop: 1,
+                    modestbranding: 1,
+                    playlist: "WiXUkroGCMY",
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: function(event) {
+                        ytReady = true;
+                        event.target.setVolume(100);
+                        event.target.cueVideoById("WiXUkroGCMY");
+                    },
+                    onStateChange: function(event) {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            ytConfirmed = true;
+                            clearTimeout(fallbackTimeout);
+                            if (scReady && scWidget) scWidget.pause();
+                            setPlayingUI(true);
+                        } else if (event.data === YT.PlayerState.ENDED) {
+                            ytPlayer.seekTo(0);
+                            ytPlayer.playVideo();
+                        }
+                    },
+                    onError: function() {
+                        if (!ytFallbackUsed) {
+                            ytFallbackUsed = true;
+                            ytPlayer.cueVideoById("gl0smjMMQwA");
+                            if (isPlaying) ytPlayer.playVideo();
+                        } else if (isPlaying && scReady && scWidget) {
+                            scWidget.play();
+                        }
+                    }
+                }
+            });
+        };
+
+        function startMusic() {
+            setPlayingUI(true);
+            clearTimeout(fallbackTimeout);
+
+            if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
+                nativeAudio.volume = 1.0;
+                nativeAudio.play().catch(() => setPlayingUI(false));
+                return;
+            }
+
+            // If opened locally (file://), play directly via SoundCloud instrumental stream
+            if (!isWebOrigin) {
+                if (scReady && scWidget) {
+                    scWidget.setVolume(100);
+                    scWidget.play();
+                } else {
+                    const scFrame = document.getElementById('sc-player');
+                    if (scFrame && scFrame.src.indexOf('auto_play=false') !== -1) {
+                        scFrame.src = scFrame.src.replace('auto_play=false', 'auto_play=true');
+                    }
+                }
+                return;
+            }
+
+            // If hosted on a web URL (http/https), start YouTube HD stream first
+            if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.playVideo();
+
+                // Switch to SoundCloud automatically if YouTube does not start within 2 seconds
+                fallbackTimeout = setTimeout(() => {
+                    if (isPlaying && !ytConfirmed && scReady && scWidget) {
+                        scWidget.setVolume(100);
+                        scWidget.play();
+                    }
+                }, 2000);
+            } else if (scReady && scWidget) {
+                scWidget.setVolume(100);
+                scWidget.play();
+            }
+        }
+
+        function stopMusic() {
+            clearTimeout(fallbackTimeout);
+            ytConfirmed = false;
+            setPlayingUI(false);
+
+            if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
+                nativeAudio.pause();
+                return;
+            }
+
+            if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                ytPlayer.pauseVideo();
+            }
+            if (scReady && scWidget) {
+                scWidget.pause();
+            }
+        }
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        });
+    </script>
 </body>
 </html>
